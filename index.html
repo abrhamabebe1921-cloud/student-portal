@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Grade Management Portal</title>
+  <!-- Connect external CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <div>
+          <h1>Student Grade Portal</h1>
+          <p class="subtitle">Academic Performance &amp; GPA Calculator</p>
+        </div>
+      </div>
+      <span class="badge">Beginner Edition</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: Student Info & Grade Entry Form -->
+    <section class="card form-card">
+      <h2>Student Information &amp; Grades</h2>
+      <p class="helper-text">
+        Enter student details and marks (0–100) for all four subjects.
+      </p>
+
+      <!-- Error message box (hidden by default) -->
+      <div id="errorBox" class="error-box" role="alert" hidden></div>
+
+      <form id="gradeForm" novalidate>
+        <div class="form-group">
+          <label for="studentName">Student Full Name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="studentName"
+            placeholder="e.g., Alex Johnson"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentId">Student ID (Optional)</label>
+            <input
+              type="text"
+              id="studentId"
+              placeholder="e.g., STU-2026-01"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="department">Department (Optional)</label>
+            <input
+              type="text"
+              id="department"
+              placeholder="e.g., Computer Science"
+            />
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <h3>Subject Grades (0 – 100)</h3>
+        <div class="subjects-grid">
+          <div class="form-group">
+            <label for="mathGrade">Mathematics <span class="required">*</span></label>
+            <input
+              type="number"
+              id="mathGrade"
+              min="0"
+              max="100"
+              step="any"
+              placeholder="0 - 100"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="physicsGrade">Physics <span class="required">*</span></label>
+            <input
+              type="number"
+              id="physicsGrade"
+              min="0"
+              max="100"
+              step="any"
+              placeholder="0 - 100"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="webGrade">Web Design <span class="required">*</span></label>
+            <input
+              type="number"
+              id="webGrade"
+              min="0"
+              max="100"
+              step="any"
+              placeholder="0 - 100"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="cyberGrade">Cybersecurity <span class="required">*</span></label>
+            <input
+              type="number"
+              id="cyberGrade"
+              min="0"
+              max="100"
+              step="any"
+              placeholder="0 - 100"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button type="submit" id="calculateBtn" class="btn btn-primary">
+            Calculate Results
+          </button>
+          <button type="button" id="resetBtn" class="btn btn-secondary">
+            Reset Form
+          </button>
+          <button type="button" id="printBtn" class="btn btn-outline">
+            Print Results
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Column: Results Dashboard -->
+    <section class="card dashboard-card" id="resultsDashboard">
+      <div class="dashboard-header">
+        <div>
+          <h2>Results Dashboard</h2>
+          <p class="helper-text" id="studentSummary">
+            Submit the form to view student results.
+          </p>
+        </div>
+        <span id="statusBadge" class="status-pill status-neutral">Pending</span>
+      </div>
+
+      <!-- Student Details Summary -->
+      <div class="student-meta">
+        <div>
+          <span class="meta-label">Student Name</span>
+          <strong id="displayName">—</strong>
+        </div>
+        <div>
+          <span class="meta-label">Student ID</span>
+          <strong id="displayId">—</strong>
+        </div>
+        <div>
+          <span class="meta-label">Department</span>
+          <strong id="displayDept">—</strong>
+        </div>
+      </div>
+
+      <!-- Attractive Stat Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Average</span>
+          <strong class="stat-value" id="displayAverage">0.00%</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">GPA (out of 4.00)</span>
+          <strong class="stat-value" id="displayGpa">0.00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">CGPA (out of 4.00)</span>
+          <strong class="stat-value" id="displayCgpa">0.00</strong>
+        </div>
+      </div>
+
+      <!-- Subject Grade Table -->
+      <div class="table-wrapper">
+        <table class="grade-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Marks (out of 100)</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mathematics</td>
+              <td id="tableMath">—</td>
+              <td id="remarkMath">—</td>
+            </tr>
+            <tr>
+              <td>Physics</td>
+              <td id="tablePhysics">—</td>
+              <td id="remarkPhysics">—</td>
+            </tr>
+            <tr>
+              <td>Web Design</td>
+              <td id="tableWeb">—</td>
+              <td id="remarkWeb">—</td>
+            </tr>
+            <tr>
+              <td>Cybersecurity</td>
+              <td id="tableCyber">—</td>
+              <td id="remarkCyber">—</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>Total Marks</th>
+              <th id="displayTotal">0 / 400</th>
+              <th id="displayStatus">—</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Beginner Explanation Note -->
+      <div class="info-note">
+        <strong>Note:</strong> This portal uses an example beginner formula
+        (<code>GPA = Average Percentage / 25</code>) with equal subject weights
+        because credit hours are not provided. For one semester,
+        <code>CGPA = GPA</code>. This is for learning purposes and is not an
+        official institutional grading system.
+      </div>
+    </section>
+  </main>
+
+  <!-- Connect external JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
+
